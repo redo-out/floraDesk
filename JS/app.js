@@ -29,7 +29,6 @@ async function fetchMeteoEn(url) {
   return data.current;
 }
 
-
 // displaying displaying displaying displaying
 // displaying displaying displaying displaying
 
@@ -38,8 +37,15 @@ async function plantsDesplaying() {
 }
 plantsDesplaying();
 
-// meteo meteo meteo meteo 
-// meteo meteo meteo meteo 
+// form.addEventListener('click', ()=>{
+//   return {
+//     name: Input.value,
+
+//   }
+// })
+
+// meteo meteo meteo meteo
+// meteo meteo meteo meteo
 
 const windPlaceholder = document.getElementById("windPlaceholder");
 const tempPlaceholder = document.getElementById("tempPlaceholder");
@@ -76,6 +82,7 @@ addPlantbtn.addEventListener("click", () => {
 });
 
 closeDialog.addEventListener("click", () => {
+  form.reset();
   dialog.close();
 });
 
@@ -113,6 +120,39 @@ resetBtn.addEventListener("click", async () => {
   plantsNumber.textContent = `${plants.length} type of plant in stock`;
 });
 
+const addPlant = document.getElementById("add-plant");
+const form = document.querySelector("form");
+addPlant.addEventListener("click", async (e) => {
+  e.preventDefault();
+  const formData = new FormData(form);
+  const obj = Object.fromEntries(formData.entries());
+  obj.id = Date.now();
+  // console.log(plants);
+  if (
+    obj.name &&
+    obj.category &&
+    obj.exposition &&
+    obj.image &&
+    obj.watering &&
+    obj.scientificName &&
+    obj.quantity &&
+    obj.price &&
+    Number(obj.price) > 0 &&
+    Number(obj.quantity) >= 0
+  ) {
+    plants.push(obj);
+    localStorage.setItem("plants", JSON.stringify(plants));
+    appendHtml(plants);
+    form.reset();
+    dialog.close();
+    return swal.fire("it's all good man");
+  } else {
+    dialog.close();
+    form.reset();
+    return swal.fire("something i's not good man");
+  }
+});
+
 // dshboard dshboard dshboard dshboard
 // dshboard dshboard dshboard dshboard
 
@@ -121,15 +161,6 @@ const categoryNumber = document.getElementById("category-number");
 const plantsNumber = document.getElementById("plants-number");
 
 plantsNumber.textContent = `${plants.length} type of plant in stock`;
-
-// const addPlant = document.getElementById("add-plant");
-// const form = document.querySelector('form');
-// addPlant.addEventListener('click', (e)=>{
-//   e.preventDefault();
-//   const formData = new FormData(form);
-//   const obj = Object.fromEntries(formData.entries());
-//   console.log(obj);
-// })
 
 // lwskh lwskh lwskh lwskh
 // lwskh lwskh lwskh lwskh
@@ -148,7 +179,7 @@ function appendHtml(plants) {
         <h2 class="text-xs">Name: ${plant.name}</h2>
         <div class="font-bold">scientific name: ${plant.scientificName}</p>
         </div>
-        <h3 class="${plant.price} MAD</h3>
+        <h3 class="">${plant.price} MAD</h3>
         <div class="grid grid-flow-col pt-1 gap-2">
         <p>${plant.quantity}</p>
         <p>${plant.category}</p>

@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <body class="bg-white">
-    <header class="rounded-2xl bg-green-100 p-2">
+
+<body class="bg-stone-50 text-emerald-950">
+    <header class="rounded-2xl bg-emerald-100/80 border-b border-emerald-200">
         <nav class="flex flex-col md:flex-row justify-between items-center">
             <div class="flex-1">
                 <img class="w-20 md:w-[20%]" src="images/Flora Desk Logo.png" alt="">
@@ -18,7 +19,8 @@
                     <a class="w-[100%] text-center font-serif" href="index.html">Home</a>
                 </div>
                 <div class="border border-black flex items-center bg-green-200 w-[28%] rounded-xl md:h-10">
-                    <a class="w-[100%] text-center font-serif" href="plants.html">Plants</a>
+                    <a class="w-[100%] text-center font-serif bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-200/60"
+                        href="plants.html">Plants</a>
                 </div>
                 <div class="border border-black flex items-center bg-green-200 w-[28%] rounded-xl md:h-10">
                     <a class="w-[100%] text-center font-serif" href="">About</a>
@@ -27,13 +29,15 @@
         </nav>
     </header>
     <main class="p-2">
-        <section id="meteoPlaceholder" class="flex flex-col border h-[110px] border-red-900 rounded-xl p-2 gap-4 bg-[url(/images/weather.\jpg)] bg-cover bg-center">
+        <section id="meteoPlaceholder"
+            class="flex flex-col border h-[110px] border-red-900 rounded-xl p-2 gap-4 bg-[url(/images/weather.\jpg)] bg-cover bg-center">
             <div>
-                <input id="meteo-input" type="text" class="border border-slate-800 h-[40px] w-[20%] rounded-xl p-1" placeholder="Enter a city">
-           <button id="tap">tap</button>
+                <input id="meteo-input" type="text" class="border border-slate-800 h-[40px] w-[20%] rounded-xl p-1"
+                    placeholder="Enter a city">
+                <button id="tap">tap</button>
             </div>
             <div class="flex ">
-                 <div class="flex gap-2 items-center">
+                <div class="flex gap-2 items-center">
                     <img src="icons/wind-socket_5241400.png" alt="wind icon" class="w-[15%] lg:w-[8%]">
                     <p id="windPlaceholder"></p>
                 </div>
@@ -48,17 +52,20 @@
             </div>
         </section>
         <br>
-        <section class="flex flex-col justify-between items-center border border-green-900 gap-4 rounded-xl md:h-[100px] md:flex-row p-2">
+        <section
+            class="flex flex-col justify-between items-center border border-green-900 gap-4 rounded-xl md:h-[100px] md:flex-row p-2">
             <div class="flex flex-col w-[50%] gap-4 md:h-[50px] md:items-center md:flex-row">
-                <input class="border border-black p-1 rounded-xl" type="text" placeholder="plant name or scientific name">
+                <input class="border border-black p-1 rounded-xl" type="text"
+                    placeholder="plant name or scientific name">
                 <input class="border border-black p-1 rounded-xl" type="number" placeholder="plant price">
                 <input class="border border-black p-1 rounded-xl" type="number" placeholder="plant quantity">
             </div>
-                <button id="addPlantbtn" class="border w-[50%] h-[40px] rounded-xl bg-green-300 md:w-[20%]">Add plant</button>
+            <button id="addPlantbtn" class="border w-[50%] h-[40px] rounded-xl bg-green-300 md:w-[20%]">Add
+                plant</button>
         </section>
         <br>
         <section class="flex flex-row border h-[110px] border-red-900 rounded-xl p-2 gap-4">
-            <div  class="flex gap-2 items-center">
+            <div class="flex gap-2 items-center">
                 <img src="icons/piggy-bank_584093.png" alt="piggy bank" class="w-[15%] lg:w-[8%]">
                 <p id="totalCash">12dh</p>
             </div>
@@ -71,71 +78,62 @@
                 <p id="plants-number"></p>
             </div>
             <div class="flex items-center">
-                <button id="reset-btn" class="border border-green-900 bg-green-900/10 rounded-xl w-[120px]">Reset all</button>
+                <button id="reset-btn" class="border border-green-900 bg-green-900/10 rounded-xl w-[120px]">Reset
+                    all</button>
             </div>
         </section>
         <section>
-             <dialog
-        id="dialog"
-        class="w-[90%] max-w-2xl max-h-[85vh] p-0 rounded-xl bg-red-300 text-white
+            <dialog id="dialog" class="w-[90%] max-w-2xl max-h-[85vh] p-0 rounded-xl bg-green-300 text-white
          backdrop:bg-black/70 border border-slate-700 overflow-y-auto">
-        <div class="flex justify-between items-center p-5 border-b border-slate-700">
-          <h2 class="text-xl font-bold">Enter plant informations</h2>
-          <button type="button" id="close-dialog" class="text-slate-400 hover:text-white text-2xl">Close</button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-          <form id="addplant-form" class="flex flex-col md:flex-row gap-4">
-            <div class="flex flex-col">
-                <div class="flex flex-col gap-1">
-                    <label for="plant-name">Name</label>
-                    <input type="text" id="plant-name" name="plantName" placeholder="Enter plant name" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500"/>
+                <div class="flex justify-between items-center p-5 border-b border-slate-700">
+                    <h2 class="text-xl font-bold">Enter plant informations</h2>
+                    <button type="button" id="close-dialog"
+                        class="text-slate-400 hover:text-white text-2xl">Close</button>
                 </div>
-                <div class="flex flex-col gap-1">
-                    <label for="scientificName">scientificName</label>
-                    <input type="text" id="scientific-name" name="scientificName" placeholder="Enter plant scientific name" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500"/>
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="plant-price">plant price</label>
-                    <input type="number" id="plant-price" name="plant-price" placeholder="Enter plant price" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500"/>
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="plant-quantity">Plant quantity</label>
-                    <input type="number" id="plant-quantity" name="plant-quantity" placeholder="plant quantity" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
-                </div>
-            </div>
-            <div class="flex flex-col">
-                <div class="flex flex-col gap-1">
-                    <label for="plant-category">plant category</label>
-                    <input type="text" id="plant-category" name="plant-category" placeholder="plant category" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="plant-image">plant image</label>
-                    <input type="text" id="plant-image" name="plant-image" placeholder="plant image url" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="plant-watering">plant watering</label>
-                    <input type="text" id="plant-watering" name="plant-watering" placeholder="plant watering" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="plant-exposition">plant exposition</label>
-                    <input type="text" id="plant-exposition" name="plant-exposition" placeholder="plant exposition" required
-                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
-                </div>
-                <button id="add-plant" type="submit" class="mt-2 p-3 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold transition">
-                  Add plant
-                </button>
-            </div>
+                    <form id="addplant-form" class="flex flex-col gap-4">
+                                <label for="plant-name">Name</label>
+                                <input type="text" id="plant-name" name="name" placeholder="Enter plant name" required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500" />
+                                <label for="scientificName">scientificName</label>
+                                <input type="text" id="scientific-name" name="scientificName"
+                                    placeholder="Enter plant scientific name" required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500" />
+                                <label for="plant-price">plant price</label>
+                                <input type="number" id="plant-price" name="price" placeholder="Enter plant price"
+                                    required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500" />
+                                <label for="plant-quantity">Plant quantity</label>
+                                <input type="number" id="plant-quantity" name="quantity" placeholder="plant quantity"
+                                    required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
+                                <label for="plant-category">plant category</label>
+                                <input type="text" id="plant-category" name="category" placeholder="plant category"
+                                    required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
+                                <label for="plant-image">plant image</label>
+                                <input type="url" id="plant-image" name="image" placeholder="plant image url" required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
+                                <label for="plant-watering">plant watering</label>
+                                <input type="text" id="plant-watering" name="watering" placeholder="plant watering"
+                                    required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
+                                <label for="plant-exposition">plant exposition</label>
+                                <input type="text" id="plant-exposition" name="exposition"
+                                    placeholder="plant exposition" required
+                                    class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500 resize-none">
+                            <button id="add-plant" type="submit"
+                                class="mt-2 p-3 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold transition">
+                                Add plant
+                            </button>
+                    </form>
+            </dialog>
+            <dialog>
+                <form action=""></form>
             </dialog>
         </section>
         <section>
-            <ul id="plantsplaceholder" class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 pb-5 pt-5 items-center justify-evenly">
+            <ul id="plantsplaceholder"
+                class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 pb-5 pt-5 items-center justify-evenly">
 
             </ul>
         </section>
@@ -143,5 +141,5 @@
     <script src="JS/app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.25/dist/sweetalert2.all.min.js"></script>
 </body>
-</body>
+
 </html>
