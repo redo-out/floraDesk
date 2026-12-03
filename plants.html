@@ -83,14 +83,14 @@
             </div>
         </section>
         <section>
-            <dialog id="dialog" class="w-[90%] max-w-2xl max-h-[85vh] p-0 rounded-xl bg-green-300 text-white
+            <dialog id="addPlantDialog" class="w-[90%] max-w-2xl max-h-[85vh] p-0 rounded-xl bg-green-300 text-white
          backdrop:bg-black/70 border border-slate-700 overflow-y-auto">
                 <div class="flex justify-between items-center p-5 border-b border-slate-700">
                     <h2 class="text-xl font-bold">Enter plant informations</h2>
                     <button type="button" id="close-dialog"
                         class="text-slate-400 hover:text-white text-2xl">Close</button>
                 </div>
-                    <form id="addplant-form" class="flex flex-col gap-4">
+                    <form id="addplant-form" class="flex flex-col p-4 gap-4">
                                 <label for="plant-name">Name</label>
                                 <input type="text" id="plant-name" name="name" placeholder="Enter plant name" required
                                     class="p-3 rounded-lg bg-slate-800 border border-slate-600 outline-none focus:border-blue-500" />
@@ -125,10 +125,11 @@
                                 class="mt-2 p-3 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold transition">
                                 Add plant
                             </button>
+                            <button id="displayModifiedCard" type="submit"
+                                class="mt-2 p-3 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold transition hidden">
+                                Modify plant
+                            </button>
                     </form>
-            </dialog>
-            <dialog>
-                <form action=""></form>
             </dialog>
         </section>
         <section>

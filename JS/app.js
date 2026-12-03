@@ -29,21 +29,6 @@ async function fetchMeteoEn(url) {
   return data.current;
 }
 
-// displaying displaying displaying displaying
-// displaying displaying displaying displaying
-
-async function plantsDesplaying() {
-  appendHtml(plants);
-}
-plantsDesplaying();
-
-// form.addEventListener('click', ()=>{
-//   return {
-//     name: Input.value,
-
-//   }
-// })
-
 // meteo meteo meteo meteo
 // meteo meteo meteo meteo
 
@@ -74,8 +59,13 @@ async function meteoEncoder(lat, long) {
 // CRUD CRUD CRUD CRUD
 // CRUD CRUD CRUD CRUD
 
+async function plantsDesplaying() {
+  appendHtml(plants);
+}
+plantsDesplaying();
+
 const addPlantbtn = document.getElementById("addPlantbtn");
-const dialog = document.getElementById("dialog");
+const dialog = document.getElementById("addPlantDialog");
 const closeDialog = document.getElementById("close-dialog");
 addPlantbtn.addEventListener("click", () => {
   dialog.showModal();
@@ -93,10 +83,54 @@ plantsPlaceholder.addEventListener("click", (event) => {
     console.log(id);
   }
   if (event.target.classList.contains("modify-btn")) {
+    displayModifiedCard.classList.remove("hidden");
+    addPlant.classList.add("hidden");
+    dialog.showModal();
     let id = event.target.dataset.id;
-    // modifyCard()
-    console.log(id);
+    modifyCard(id);
   }
+});
+
+let plantName = document.querySelector("#plant-name");
+let plantPrice = document.querySelector("#plant-price");
+let plantQuantity = document.querySelector("#plant-quantity");
+let displayModifiedCard = document.getElementById("displayModifiedCard");
+let currentEditId = null;
+
+function modifyCard(id) {
+  plants.forEach((plant) => {
+    if (plant.id == id) {
+      plantName.value = plant.name;
+      plantPrice.value = plant.price;
+      plantQuantity.value = plant.quantity;
+      console.log(plant);
+      currentEditId = id;
+    }
+  });
+}
+displayModifiedCard.addEventListener("click", (e) => {
+  e.preventDefault();
+  plants.forEach((plant) => {
+    if (plant.id == currentEditId) {
+      plant.quantity = plantQuantity.value;
+      plant.name = plantName.value;
+      plant.price = plantPrice.value;
+      if (plant.price && plant.quantity && plant.name && plant.price > 0 && plant.quantity > 0){
+        console.log(plant);
+        localStorage.setItem("plants", JSON.stringify(plants));
+        appendHtml(plants);
+        dialog.close();
+        swal.fire("plant modified succesfully");
+        console.log(currentEditId);
+         displayModifiedCard.classList.add("hidden");
+         addPlant.classList.remove("hidden")
+        form.reset();
+      }
+      else {
+        dialog.close();
+        return swal.fire("You missed something");}
+    }
+  });
 });
 
 async function deleteCard(id) {
@@ -108,11 +142,6 @@ async function deleteCard(id) {
     plantsNumber.textContent = `${plants.length} type of plant in stock`;
   }
 }
-
-async function modifyCard(id) {
-  console.log(id);
-}
-
 const resetBtn = document.getElementById("reset-btn");
 resetBtn.addEventListener("click", async () => {
   fetchPlants(PLANTS_KEY);
@@ -121,13 +150,13 @@ resetBtn.addEventListener("click", async () => {
 });
 
 const addPlant = document.getElementById("add-plant");
-const form = document.querySelector("form");
+const form = document.querySelector("#addplant-form");
 addPlant.addEventListener("click", async (e) => {
   e.preventDefault();
+  addPlant.classList.remove("hidden");
+  displayModifiedCard.classList.add("hidden");
   const formData = new FormData(form);
   const obj = Object.fromEntries(formData.entries());
-  obj.id = Date.now();
-  // console.log(plants);
   if (
     obj.name &&
     obj.category &&
@@ -140,6 +169,7 @@ addPlant.addEventListener("click", async (e) => {
     Number(obj.price) > 0 &&
     Number(obj.quantity) >= 0
   ) {
+    obj.id = Date.now();
     plants.push(obj);
     localStorage.setItem("plants", JSON.stringify(plants));
     appendHtml(plants);
