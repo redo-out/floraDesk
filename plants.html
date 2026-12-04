@@ -19,66 +19,67 @@
                     <a class="w-[100%] text-center font-serif" href="index.html">Home</a>
                 </div>
                 <div class="border border-black flex items-center bg-green-200 w-[28%] rounded-xl md:h-10">
-                    <a class="w-[100%] text-center font-serif bg-white text-emerald-900 border border-emerald-300 hover:bg-emerald-200/60"
+                    <a class="w-[100%] text-center font-serif"
                         href="plants.html">Plants</a>
                 </div>
                 <div class="border border-black flex items-center bg-green-200 w-[28%] rounded-xl md:h-10">
-                    <a class="w-[100%] text-center font-serif" href="">About</a>
+                    <a class="w-[100%] text-center font-serif" href="about.html">About</a>
                 </div>
             </div>
         </nav>
     </header>
     <main class="p-2">
         <section id="meteoPlaceholder"
-            class="flex flex-col border h-[110px] border-red-900 rounded-xl p-2 gap-4 bg-[url(/images/weather.\jpg)] bg-cover bg-center">
-            <div>
+            class="flex flex-col border h-[110px] border-red-900 rounded-xl p-2 gap-4 bg-[url(/images/upweather.\jpeg)] bg-cover bg-center">
+            <div class="flex justify-between">
                 <input id="meteo-input" type="text" class="border border-slate-800 h-[40px] w-[20%] rounded-xl p-1"
                     placeholder="Enter a city">
-                <button id="tap">tap</button>
+                    <h1 id="cityName"></h1>
+                <button id="tap" class="bg-violet-500/40 font-bold rounded-xl w-[30%] md:w-[10%] ">confirm</button>
             </div>
             <div class="flex ">
                 <div class="flex gap-2 items-center">
-                    <img src="icons/wind-socket_5241400.png" alt="wind icon" class="w-[15%] lg:w-[8%]">
-                    <p id="windPlaceholder"></p>
+                    <img src="icons/wind-socket_5241400.png" alt="wind icon" class="w-[16%] lg:w-[8%] md:w-[12%]">
+                    <p id="windPlaceholder" class="font-bold"></p>
                 </div>
                 <div class="flex gap-2 items-center">
-                    <img src="icons/thermometer_11325002.png" alt="thermometer" class="w-[15%] lg:w-[8%]">
-                    <p id="tempPlaceholder"></p>
+                    <img src="icons/thermometer_11325002.png" alt="thermometer" class="w-[16%] lg:w-[8%] md:w-[12%]">
+                    <p id="tempPlaceholder" class="font-bold"></p>
                 </div>
                 <div class="flex gap-2 items-center">
-                    <img src="icons/weather_17078984.png" alt="weather" class="w-[15%] lg:w-[8%]">
-                    <p id="precipitation"></p>
+                    <img src="icons/weather_17078984.png" alt="weather" class="w-[16%] lg:w-[8%] md:w-[12%]">
+                    <p id="precipitation" class="font-bold"></p>
                 </div>
             </div>
         </section>
         <br>
         <section
-            class="flex flex-col justify-between items-center border border-green-900 gap-4 rounded-xl md:h-[100px] md:flex-row p-2">
-            <div class="flex flex-col w-[50%] gap-4 md:h-[50px] md:items-center md:flex-row">
-                <input class="border border-black p-1 rounded-xl" type="text"
+            class="flex flex-col justify-between items-center border border-green-900 gap-4 rounded-xl md:h-[100px] md:flex-row p-2  bg-[url(/images/search.\webp)] bg-cover bg-center">
+            <div class="flex flex-col w-[50%] gap-4 md:h-[50px] md:items-center md:flex-row" id="searchSection">
+                <input class="searchByName border border-black p-1 rounded-xl" type="text"
                     placeholder="plant name or scientific name">
-                <input class="border border-black p-1 rounded-xl" type="number" placeholder="plant price">
-                <input class="border border-black p-1 rounded-xl" type="number" placeholder="plant quantity">
+                <input class="searchByPrice border border-black p-1 rounded-xl" type="number" placeholder="plant price">
+                <input class="searchByQuantity border border-black p-1 rounded-xl" type="number" placeholder="plant quantity">
             </div>
-            <button id="addPlantbtn" class="border w-[50%] h-[40px] rounded-xl bg-green-300 md:w-[20%]">Add
+            <button id="addPlantbtn" class="border w-[50%] h-[40px] rounded-xl font-bold bg-purple-300/80 md:w-[15%]">Add
                 plant</button>
         </section>
         <br>
-        <section class="flex flex-row border h-[110px] border-red-900 rounded-xl p-2 gap-4">
+        <section class="flex flex-col border sm:flex-row m-auto md:h-[100px] border-red-900 rounded-xl md:flex-row p-2 gap-4">
             <div class="flex gap-2 items-center">
-                <img src="icons/piggy-bank_584093.png" alt="piggy bank" class="w-[15%] lg:w-[8%]">
-                <p id="totalCash">12dh</p>
+                <img src="icons/piggy-bank_584093.png" alt="piggy bank" class="w-[10%] md:w-[15%]">
+                <p id="totalCash" class="font-bold">12dh</p>
             </div>
             <div class="flex gap-2 items-center">
-                <img src="icons/box_8914760.png" alt="box" class="w-[15%] lg:w-[8%]">
-                <p id="category-number">5</p>
+                <img src="icons/box_8914760.png" alt="box" class="w-[10%] md:w-[15%]">
+                <p id="category-number" class="font-bold">5</p>
             </div>
             <div class="flex gap-2 items-center">
-                <img src="icons/plant_10271758.png" alt="plant" class="w-[15%] lg:w-[8%]">
-                <p id="plants-number"></p>
+                <img src="icons/plant_10271758.png" alt="plant" class="w-[10%] md:w-[15%]">
+                <p id="plants-number" class="font-bold"></p>
             </div>
             <div class="flex items-center">
-                <button id="reset-btn" class="border border-green-900 bg-green-900/10 rounded-xl w-[120px]">Reset
+                <button id="reset-btn" class="border border-green-900 font-bold bg-green-900/10 rounded-xl w-[120px]">Reset
                     all</button>
             </div>
         </section>
@@ -132,11 +133,10 @@
                     </form>
             </dialog>
         </section>
-        <section>
-            <ul id="plantsplaceholder"
-                class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 pb-5 pt-5 items-center justify-evenly">
-
-            </ul>
+        <section class="pt-4">
+            <div id="plantsplaceholder" class="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4 p-4 items-center bg-violet-900/20 rounded-xl justify-evenly"></section>
+                
+            </div>
         </section>
     </main>
     <script src="JS/app.js"></script>

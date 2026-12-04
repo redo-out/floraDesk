@@ -1,46 +1,55 @@
-const PLANTS_KEY = "/data/plants.json";
-let plants = JSON.parse(localStorage.getItem("plants")) || [];
-// const METEO_COD =
-// "https://geocoding-api.open-meteo.com/v1/search?name=Youssoufia";
-// const METEO_KEY =
-// "https://api.open-meteo.com/v1/forecast?latitude=32.24634&longitude=-8.52941&current=temperature_2m";
-
-const plantsPlaceholder = document.getElementById("plantsplaceholder");
-
-async function fetchPlants(url) {
-  const response = await fetch(url);
-  if (!response.ok) return swal.fire("something went wrong!");
-  let data = await response.json();
-  plants = data.plants;
-  localStorage.setItem("plants", JSON.stringify(plants));
-}
-
-async function fetchMeteo(url) {
-  const response = await fetch(url);
-  if (!response.ok) return swal.fire("something went wrong!");
-  let data = await response.json();
-  return data.results;
-}
-
-async function fetchMeteoEn(url) {
-  const response = await fetch(url);
-  if (!response.ok) return swal.fire("something went wrong!");
-  let data = await response.json();
-  return data.current;
-}
-
-// meteo meteo meteo meteo
-// meteo meteo meteo meteo
-
 const windPlaceholder = document.getElementById("windPlaceholder");
 const tempPlaceholder = document.getElementById("tempPlaceholder");
 const precipitation = document.getElementById("precipitation");
 const meteoInput = document.getElementById("meteo-input");
+const cityName = document.getElementById("cityName");
+const totalCash = document.getElementById("totalCash");
+const categoryNumber = document.getElementById("category-number");
+const plantsNumber = document.getElementById("plants-number");
+const PLANTS_KEY = "/data/plants.json";
+let plants = JSON.parse(localStorage.getItem("plants")) || [];
+const plantsPlaceholder = document.getElementById("plantsplaceholder");
+
+async function fetchPlants(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return swal.fire("something went wrong!");
+    let data = await response.json();
+    plants = data.plants;
+    localStorage.setItem("plants", JSON.stringify(plants));
+  } catch (error) {
+    return console.error(error);
+}
+}
+
+async function fetchMeteo(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return swal.fire("something went wrong!");
+    let data = await response.json();
+    return data.results;
+  } catch (error) {
+    return console.error(error);
+  }
+}
+
+async function fetchMeteoEn(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) return swal.fire("something went wrong!");
+    let data = await response.json();
+    return data.current;
+  } catch (error) {
+    return console.error(error);
+  }
+}
+
+// meteo meteo meteo meteo
+// meteo meteo meteo meteo
+
 async function meteoDecoder() {
   let test = `https://geocoding-api.open-meteo.com/v1/search?name=${meteoInput.value}`;
   const info = await fetchMeteo(test);
-  // log
-  console.log(info[0].latitude, info[0].longitude);
   meteoEncoder(info[0].latitude, info[0].longitude);
 }
 const tap = document.getElementById("tap");
@@ -53,7 +62,10 @@ async function meteoEncoder(lat, long) {
   windPlaceholder.textContent = `wind speed: ${info.wind_speed_10m} KM/H`;
   tempPlaceholder.textContent = `temp: ${info.temperature_2m}  °C`;
   precipitation.textContent = `precipitation: ${info.precipitation}`;
-  console.log(info);
+  cityName.textContent = meteoInput.value;
+  cityName.className =
+    "border border-black items-center rounded-xl bg-purple-300/30 p-1";
+  meteoInput.value = "";
 }
 
 // CRUD CRUD CRUD CRUD
@@ -61,6 +73,7 @@ async function meteoEncoder(lat, long) {
 
 async function plantsDesplaying() {
   appendHtml(plants);
+  dashbordHandler();
 }
 plantsDesplaying();
 
@@ -80,7 +93,6 @@ plantsPlaceholder.addEventListener("click", (event) => {
   if (event.target.classList.contains("delete-btn")) {
     let id = event.target.dataset.id;
     deleteCard(id);
-    console.log(id);
   }
   if (event.target.classList.contains("modify-btn")) {
     displayModifiedCard.classList.remove("hidden");
@@ -103,7 +115,6 @@ function modifyCard(id) {
       plantName.value = plant.name;
       plantPrice.value = plant.price;
       plantQuantity.value = plant.quantity;
-      console.log(plant);
       currentEditId = id;
     }
   });
@@ -115,20 +126,25 @@ displayModifiedCard.addEventListener("click", (e) => {
       plant.quantity = plantQuantity.value;
       plant.name = plantName.value;
       plant.price = plantPrice.value;
-      if (plant.price && plant.quantity && plant.name && plant.price > 0 && plant.quantity > 0){
-        console.log(plant);
+      if (
+        plant.price &&
+        plant.quantity &&
+        plant.name &&
+        plant.price > 0 &&
+        plant.quantity > 0
+      ) {
         localStorage.setItem("plants", JSON.stringify(plants));
         appendHtml(plants);
+        dashbordHandler();
         dialog.close();
         swal.fire("plant modified succesfully");
-        console.log(currentEditId);
-         displayModifiedCard.classList.add("hidden");
-         addPlant.classList.remove("hidden")
+        displayModifiedCard.classList.add("hidden");
+        addPlant.classList.remove("hidden");
         form.reset();
-      }
-      else {
+      } else {
         dialog.close();
-        return swal.fire("You missed something");}
+        return swal.fire("You missed something");
+      }
     }
   });
 });
@@ -139,7 +155,7 @@ async function deleteCard(id) {
     plants.splice(index, 1);
     localStorage.setItem("plants", JSON.stringify(plants));
     appendHtml(plants);
-    plantsNumber.textContent = `${plants.length} type of plant in stock`;
+    dashbordHandler();
   }
 }
 const resetBtn = document.getElementById("reset-btn");
@@ -170,9 +186,10 @@ addPlant.addEventListener("click", async (e) => {
     Number(obj.quantity) >= 0
   ) {
     obj.id = Date.now();
-    plants.push(obj);
+    plants.unshift(obj);
     localStorage.setItem("plants", JSON.stringify(plants));
     appendHtml(plants);
+    dashbordHandler();
     form.reset();
     dialog.close();
     return swal.fire("it's all good man");
@@ -183,14 +200,56 @@ addPlant.addEventListener("click", async (e) => {
   }
 });
 
+// search and filter search and filter
+// search and filter search and filter
+const searchSection = document.getElementById("searchSection");
+const searchByQuantity = document.querySelector(".searchByQuantity");
+const searchByPrice = document.querySelector(".searchByPrice");
+const searchByName = document.querySelector(".searchByName");
+
+searchSection.addEventListener("input", (event) => {
+  let searchByNameValue = searchByName.value;
+  let searchByPriceValue = searchByPrice.value;
+  let searchByQuantityValue = searchByQuantity.value;
+  if (event.target.classList.contains("searchByName")) {
+   let filteredPlants = plants.filter(
+      (plant) =>
+        plant.name.includes(searchByNameValue.toLowerCase().trim()) ||
+        plant.category.includes(searchByNameValue.toLowerCase().trim()) ||
+        plant.scientificName.includes(searchByNameValue.toLowerCase().trim()),
+    );
+    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
+    else appendHtml(filteredPlants);
+  }
+  if (event.target.classList.contains("searchByPrice")) {
+   let filteredPlants = plants.filter(
+      (plant) => plant.price <= Number(searchByPriceValue),
+    );
+    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
+    else appendHtml(filteredPlants);
+  }
+  if (event.target.classList.contains("searchByQuantity")) {
+   let filteredPlants = plants.filter(
+      (plant) => plant.quantity <= Number(searchByQuantityValue),
+    );
+    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
+    else appendHtml(filteredPlants);
+  }
+});
+
+
+
 // dshboard dshboard dshboard dshboard
 // dshboard dshboard dshboard dshboard
 
-const totalCash = document.getElementById("totalCash");
-const categoryNumber = document.getElementById("category-number");
-const plantsNumber = document.getElementById("plants-number");
-
-plantsNumber.textContent = `${plants.length} type of plant in stock`;
+function dashbordHandler() {
+  plantsNumber.textContent = `${plants.length} type of plant`;
+  let totalC = plants.reduce((a, b) => a + Number(b.price * b.quantity), 0);
+  totalCash.textContent = `${totalC.toLocaleString("en-US")} DH`;
+  let totalPlants = plants.reduce((a, b) => a + Number(b.quantity), 0);
+  categoryNumber.textContent = `${totalPlants} plant`;
+}
+dashbordHandler();
 
 // lwskh lwskh lwskh lwskh
 // lwskh lwskh lwskh lwskh
@@ -198,14 +257,14 @@ plantsNumber.textContent = `${plants.length} type of plant in stock`;
 function appendHtml(plants) {
   plantsPlaceholder.innerHTML = "";
   plants.forEach((plant) => {
-    let list = document.createElement("li");
-    list.className =
-      "flex flex-col border border-red-200 p-5 rounded-xl bg-green-900";
-    list.innerHTML = ` <img class="w-[100%] h-[200px]"
+    let article = document.createElement("article");
+    article.className =
+      "flex flex-col border border-red-200 p-5 bg-white rounded-xl";
+    article.innerHTML = ` <img class="w-[100%] h-[200px]"
         src="${plant.image}"
         alt="${plant.name}"
         />
-        <div class="text-white">
+        <div>
         <h2 class="text-xs">Name: ${plant.name}</h2>
         <div class="font-bold">scientific name: ${plant.scientificName}</p>
         </div>
@@ -220,6 +279,6 @@ function appendHtml(plants) {
         <button data-id="${plant.id}" class="modify-btn bg-lime-400/10 text-lime-300 border border-lime-400 rounded-lg px-4 py-2">Modify</button>
         </div>
         </div> `;
-    plantsPlaceholder.appendChild(list);
+    plantsPlaceholder.appendChild(article);
   });
 }
