@@ -11,6 +11,25 @@ const plantsNumber = document.getElementById("plants-number");
 const PLANTS_KEY = "/data/plants.json";
 let plants = JSON.parse(localStorage.getItem("plants")) || [];
 const plantsPlaceholder = document.getElementById("plantsplaceholder");
+const addPlantbtn = document.getElementById("addPlantbtn");
+const dialog = document.getElementById("addPlantDialog");
+const closeDialog = document.getElementById("close-dialog");
+let plantName = document.querySelector("#plant-name");
+let plantPrice = document.querySelector("#plant-price");
+let plantQuantity = document.querySelector("#plant-quantity");
+let displayModifiedCard = document.getElementById("displayModifiedCard");
+const resetBtn = document.getElementById("reset-btn");
+const searchSection = document.getElementById("searchSection");
+const searchByQuantity = document.querySelector(".searchByQuantity");
+const searchByPrice = document.querySelector(".searchByPrice");
+const searchByName = document.querySelector(".searchByName");
+const addPlant = document.getElementById("add-plant");
+const form = document.querySelector("#addplant-form");
+let currentEditId = null;
+const textRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+const priceRegex = /^\d+(\.\d{1,2})?$/;
+const quantityRegex = /^[0-9]+$/;
+const linkRegex = /^https?:\/\/.+$/;
 
 async function fetchPlants(url) {
   try {
@@ -21,7 +40,7 @@ async function fetchPlants(url) {
     localStorage.setItem("plants", JSON.stringify(plants));
   } catch (error) {
     return console.error(error);
-}
+  }
 }
 
 async function fetchMeteo(url) {
@@ -46,9 +65,6 @@ async function fetchMeteoEn(url) {
   }
 }
 
-// meteo meteo meteo meteo
-// meteo meteo meteo meteo
-
 async function meteoDecoder() {
   let test = `https://geocoding-api.open-meteo.com/v1/search?name=${meteoInput.value}`;
   const info = await fetchMeteo(test);
@@ -63,25 +79,20 @@ async function meteoEncoder(lat, long) {
   const info = await fetchMeteoEn(meteoApi);
   windPlaceholder.textContent = `wind speed: ${info.wind_speed_10m} KM/H`;
   tempPlaceholder.textContent = `temp: ${info.temperature_2m}  °C`;
-  precipitation.textContent = `precipitation: ${info.precipitation}`;
+  precipitation.textContent = `precipitation: ${info.precipitation} mm`;
   cityName.textContent = meteoInput.value;
   cityName.className =
     "border border-black items-center rounded-xl bg-purple-300/30 p-1";
   meteoInput.value = "";
 }
 
-// CRUD CRUD CRUD CRUD
-// CRUD CRUD CRUD CRUD
-    categoryOptions();
+categoryOptions();
 async function plantsDesplaying() {
   appendHtml(plants);
   dashbordHandler();
 }
 plantsDesplaying();
 
-const addPlantbtn = document.getElementById("addPlantbtn");
-const dialog = document.getElementById("addPlantDialog");
-const closeDialog = document.getElementById("close-dialog");
 addPlantbtn.addEventListener("click", () => {
   dialog.showModal();
 });
@@ -105,12 +116,6 @@ plantsPlaceholder.addEventListener("click", (event) => {
   }
 });
 
-let plantName = document.querySelector("#plant-name");
-let plantPrice = document.querySelector("#plant-price");
-let plantQuantity = document.querySelector("#plant-quantity");
-let displayModifiedCard = document.getElementById("displayModifiedCard");
-let currentEditId = null;
-
 function modifyCard(id) {
   plants.forEach((plant) => {
     if (plant.id == id) {
@@ -129,12 +134,34 @@ displayModifiedCard.addEventListener("click", (e) => {
       plant.name = plantName.value;
       plant.price = plantPrice.value;
       if (
-        plant.price &&
-        plant.quantity &&
-        plant.name &&
-        plant.price > 0 &&
-        plant.quantity > 0
+        !plant.price ||
+        !priceRegex.test(plant.price) ||
+        Number(plant.price) <= 0
       ) {
+        return Swal.fire({
+          title: "Invalid plant price",
+          text: "Please enter a valid price.",
+          icon: "error",
+          target: dialog,
+        });
+      }
+
+      if (!plant.quantity || !quantityRegex.test(plant.quantity)) {
+        return Swal.fire({
+          title: "Invalid plant quantity",
+          text: "Please enter a valid quantity.",
+          icon: "error",
+          target: dialog,
+        });
+      }
+      if (!plant.name || !textRegex.test(plant.name)) {
+        return Swal.fire({
+          title: "Invalid plant name",
+          text: "Please enter a valid name.",
+          icon: "error",
+          target: dialog,
+        });
+      } else {
         localStorage.setItem("plants", JSON.stringify(plants));
         appendHtml(plants);
         dashbordHandler();
@@ -143,9 +170,6 @@ displayModifiedCard.addEventListener("click", (e) => {
         displayModifiedCard.classList.add("hidden");
         addPlant.classList.remove("hidden");
         form.reset();
-      } else {
-        dialog.close();
-        return swal.fire("You missed something");
       }
     }
   });
@@ -160,33 +184,85 @@ async function deleteCard(id) {
     dashbordHandler();
   }
 }
-const resetBtn = document.getElementById("reset-btn");
+
 resetBtn.addEventListener("click", async () => {
   fetchPlants(PLANTS_KEY);
   plantsDesplaying();
   plantsNumber.textContent = `${plants.length} type of plant in stock`;
 });
 
-const addPlant = document.getElementById("add-plant");
-const form = document.querySelector("#addplant-form");
 addPlant.addEventListener("click", async (e) => {
   e.preventDefault();
   addPlant.classList.remove("hidden");
   displayModifiedCard.classList.add("hidden");
   const formData = new FormData(form);
   const obj = Object.fromEntries(formData.entries());
-  if (
-    obj.name &&
-    obj.category &&
-    obj.exposition &&
-    obj.image &&
-    obj.watering &&
-    obj.scientificName &&
-    obj.quantity &&
-    obj.price &&
-    Number(obj.price) > 0 &&
-    Number(obj.quantity) >= 0
-  ) {
+
+  if (!obj.name || !textRegex.test(obj.name)) {
+    return Swal.fire({
+      title: "Invalid plant name",
+      text: "Please enter a valid name.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.scientificName || !textRegex.test(obj.scientificName)) {
+    return Swal.fire({
+      title: "Invalid plant scientificName",
+      text: "Please enter a valid scientificName.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.category) {
+    return Swal.fire({
+      title: "you left category input empty",
+      text: "Please enter a valid category.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.watering) {
+    return Swal.fire({
+      title: "you left watering input empty",
+      text: "Please enter a valid watering.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.exposition) {
+    return Swal.fire({
+      title: "you left exposition input empty",
+      text: "Please enter a valid exposition.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+
+  if (!obj.image || !linkRegex.test(obj.image)) {
+    return Swal.fire({
+      title: "Invalid plant image",
+      text: "Please enter a valid image.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.price || !priceRegex.test(obj.price) || Number(obj.price) <= 0) {
+    return Swal.fire({
+      title: "Invalid plant price",
+      text: "Please enter a valid price.",
+      icon: "error",
+      target: dialog,
+    });
+  }
+  if (!obj.quantity || !quantityRegex.test(obj.quantity)) {
+    return Swal.fire({
+      title: "Invalid plant quantity",
+      text: "Please enter a valid quantity.",
+      icon: "error",
+      target: dialog,
+    });
+  } else {
     obj.id = Date.now();
     plants.unshift(obj);
     localStorage.setItem("plants", JSON.stringify(plants));
@@ -194,23 +270,11 @@ addPlant.addEventListener("click", async (e) => {
     dashbordHandler();
     form.reset();
     dialog.close();
-    return swal.fire("it's all good man");
-  } else {
-    dialog.close();
-    // form.reset();
-    return swal.fire("something is not good man");
+    return swal.fire("Plant added succefully");
   }
 });
 
-// search and filter search and filter
-// search and filter search and filter
-const searchSection = document.getElementById("searchSection");
-const searchByQuantity = document.querySelector(".searchByQuantity");
-const searchByPrice = document.querySelector(".searchByPrice");
-const searchByName = document.querySelector(".searchByName");
-
-
-searchSection.addEventListener("input", ()=>{
+searchSection.addEventListener("input", () => {
   let filteredPlants = [...plants];
   let searchByNameValue = searchByName.value.toLowerCase().trim();
   let searchByPriceValue = searchByPrice.value;
@@ -220,69 +284,67 @@ searchSection.addEventListener("input", ()=>{
       (plant) =>
         plant.name.toLowerCase().includes(searchByNameValue) ||
         plant.category.toLowerCase().includes(searchByNameValue) ||
-        plant.scientificName.toLowerCase().includes(searchByNameValue)
+        plant.scientificName.toLowerCase().includes(searchByNameValue),
     );
   }
   if (searchByPriceValue !== "") {
-   filteredPlants = filteredPlants.filter(
+    filteredPlants = filteredPlants.filter(
       (plant) => plant.price <= Number(searchByPriceValue),
     );
   }
   if (searchByQuantityValue !== "") {
-   filteredPlants = filteredPlants.filter(
+    filteredPlants = filteredPlants.filter(
       (plant) => plant.quantity <= Number(searchByQuantityValue),
     );
   }
-  if (categorySelect.value !== "All"){
-    filteredPlants = filteredPlants.filter(plant => plant.category === categorySelect.value);
+  if (categorySelect.value !== "All") {
+    filteredPlants = filteredPlants.filter(
+      (plant) => plant.category === categorySelect.value,
+    );
   }
   sortPlants(filteredPlants);
- 
-  if (filteredPlants.length === 0) return plantsPlaceholder.innerText = "no plants found"
+
+  if (filteredPlants.length === 0)
+    return (plantsPlaceholder.innerText = "no plants found");
   else {
     appendHtml(filteredPlants);
   }
-})
+});
 
-function sortPlants(plantsArray){
- if (sortSelect.value == "From A-Z"){
-    plantsArray.sort((a,b)=> a.name.localeCompare(b.name))
+function sortPlants(plantsArray) {
+  if (sortSelect.value == "From A-Z") {
+    plantsArray.sort((a, b) => a.name.localeCompare(b.name));
   }
-  if (sortSelect.value == "From Z-A"){
-    plantsArray.sort((a,b)=>b.name.localeCompare(a.name))
+  if (sortSelect.value == "From Z-A") {
+    plantsArray.sort((a, b) => b.name.localeCompare(a.name));
   }
-  if (sortSelect.value == "Price increasing"){
-    plantsArray.sort((a,b)=>a.price - b.price)
+  if (sortSelect.value == "Price increasing") {
+    plantsArray.sort((a, b) => a.price - b.price);
   }
-  if (sortSelect.value == "Price decreasing"){
-    plantsArray.sort((a,b)=>b.price - a.price)
+  if (sortSelect.value == "Price decreasing") {
+    plantsArray.sort((a, b) => b.price - a.price);
   }
 }
 
-function categoryOptions(){
+function categoryOptions() {
   let option = document.createElement("option");
   option.textContent = "All";
   option.value = "All";
   categorySelect.append(option);
   // categorySelect.replaceChildren();
-let categoryArray = [];
-  plants.forEach(plant =>{
-    if (!categoryArray.includes(plant.category)){
+  let categoryArray = [];
+  plants.forEach((plant) => {
+    if (!categoryArray.includes(plant.category)) {
       categoryArray.push(plant.category);
     }
-  })
-  categoryArray.forEach(category =>{
+  });
+  categoryArray.forEach((category) => {
     let option = document.createElement("option");
     option.textContent = category;
     option.value = category;
     categorySelect.appendChild(option);
-  })
+  });
 }
-
-
-
-// dshboard dshboard dshboard dshboard
-// dshboard dshboard dshboard dshboard
 
 function dashbordHandler() {
   plantsNumber.textContent = `${plants.length} type of plant`;
@@ -292,9 +354,6 @@ function dashbordHandler() {
   categoryNumber.textContent = `${totalPlants} plant`;
 }
 dashbordHandler();
-
-// lwskh lwskh lwskh lwskh
-// lwskh lwskh lwskh lwskh
 
 function appendHtml(plants) {
   plantsPlaceholder.innerHTML = "";
