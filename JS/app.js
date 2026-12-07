@@ -1,3 +1,5 @@
+const categorySelect = document.getElementById("categorySelect");
+const sortSelect = document.getElementById("sortSelect");
 const windPlaceholder = document.getElementById("windPlaceholder");
 const tempPlaceholder = document.getElementById("tempPlaceholder");
 const precipitation = document.getElementById("precipitation");
@@ -70,7 +72,7 @@ async function meteoEncoder(lat, long) {
 
 // CRUD CRUD CRUD CRUD
 // CRUD CRUD CRUD CRUD
-
+    categoryOptions();
 async function plantsDesplaying() {
   appendHtml(plants);
   dashbordHandler();
@@ -195,8 +197,8 @@ addPlant.addEventListener("click", async (e) => {
     return swal.fire("it's all good man");
   } else {
     dialog.close();
-    form.reset();
-    return swal.fire("something i's not good man");
+    // form.reset();
+    return swal.fire("something is not good man");
   }
 });
 
@@ -207,35 +209,75 @@ const searchByQuantity = document.querySelector(".searchByQuantity");
 const searchByPrice = document.querySelector(".searchByPrice");
 const searchByName = document.querySelector(".searchByName");
 
-searchSection.addEventListener("input", (event) => {
-  let searchByNameValue = searchByName.value;
+
+searchSection.addEventListener("input", ()=>{
+  let filteredPlants = [...plants];
+  let searchByNameValue = searchByName.value.toLowerCase().trim();
   let searchByPriceValue = searchByPrice.value;
   let searchByQuantityValue = searchByQuantity.value;
-  if (event.target.classList.contains("searchByName")) {
-   let filteredPlants = plants.filter(
+  if (searchByNameValue) {
+    filteredPlants = filteredPlants.filter(
       (plant) =>
-        plant.name.includes(searchByNameValue.toLowerCase().trim()) ||
-        plant.category.includes(searchByNameValue.toLowerCase().trim()) ||
-        plant.scientificName.includes(searchByNameValue.toLowerCase().trim()),
+        plant.name.toLowerCase().includes(searchByNameValue) ||
+        plant.category.toLowerCase().includes(searchByNameValue) ||
+        plant.scientificName.toLowerCase().includes(searchByNameValue)
     );
-    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
-    else appendHtml(filteredPlants);
   }
-  if (event.target.classList.contains("searchByPrice")) {
-   let filteredPlants = plants.filter(
+  if (searchByPriceValue !== "") {
+   filteredPlants = filteredPlants.filter(
       (plant) => plant.price <= Number(searchByPriceValue),
     );
-    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
-    else appendHtml(filteredPlants);
   }
-  if (event.target.classList.contains("searchByQuantity")) {
-   let filteredPlants = plants.filter(
+  if (searchByQuantityValue !== "") {
+   filteredPlants = filteredPlants.filter(
       (plant) => plant.quantity <= Number(searchByQuantityValue),
     );
-    if (filteredPlants == "") return plantsPlaceholder.innerText = "no plants found"
-    else appendHtml(filteredPlants);
   }
-});
+  if (categorySelect.value !== "All"){
+    filteredPlants = filteredPlants.filter(plant => plant.category === categorySelect.value);
+  }
+  sortPlants(filteredPlants);
+ 
+  if (filteredPlants.length === 0) return plantsPlaceholder.innerText = "no plants found"
+  else {
+    appendHtml(filteredPlants);
+  }
+})
+
+function sortPlants(plantsArray){
+ if (sortSelect.value == "From A-Z"){
+    plantsArray.sort((a,b)=> a.name.localeCompare(b.name))
+  }
+  if (sortSelect.value == "From Z-A"){
+    plantsArray.sort((a,b)=>b.name.localeCompare(a.name))
+  }
+  if (sortSelect.value == "Price increasing"){
+    plantsArray.sort((a,b)=>a.price - b.price)
+  }
+  if (sortSelect.value == "Price decreasing"){
+    plantsArray.sort((a,b)=>b.price - a.price)
+  }
+}
+
+function categoryOptions(){
+  let option = document.createElement("option");
+  option.textContent = "All";
+  option.value = "All";
+  categorySelect.append(option);
+  // categorySelect.replaceChildren();
+let categoryArray = [];
+  plants.forEach(plant =>{
+    if (!categoryArray.includes(plant.category)){
+      categoryArray.push(plant.category);
+    }
+  })
+  categoryArray.forEach(category =>{
+    let option = document.createElement("option");
+    option.textContent = category;
+    option.value = category;
+    categorySelect.appendChild(option);
+  })
+}
 
 
 
