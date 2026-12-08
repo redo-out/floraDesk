@@ -34,34 +34,37 @@ const linkRegex = /^https?:\/\/.+$/;
 async function fetchPlants(url) {
   try {
     const response = await fetch(url);
-    if (!response.ok) return swal.fire("something went wrong!");
+    if (!response.ok) throw new Error(`http error : ${response.status}`)
     let data = await response.json();
     plants = data.plants;
     localStorage.setItem("plants", JSON.stringify(plants));
   } catch (error) {
-    return console.error(error);
+    console.error(error);
+    throw error;
   }
 }
 
 async function fetchMeteo(url) {
   try {
     const response = await fetch(url);
-    if (!response.ok) return swal.fire("something went wrong!");
+    if (!response.ok) throw new Error(`http error : ${response.status}`)
     let data = await response.json();
     return data.results;
   } catch (error) {
-    return console.error(error);
+    console.error(error);
+    throw error;
   }
 }
 
 async function fetchMeteoEn(url) {
   try {
     const response = await fetch(url);
-    if (!response.ok) return swal.fire("something went wrong!");
+    if (!response.ok) throw new Error(`http error : ${response.status}`)
     let data = await response.json();
     return data.current;
   } catch (error) {
-    return console.error(error);
+    console.error(error);
+    throw error;
   }
 }
 
@@ -188,7 +191,7 @@ async function deleteCard(id) {
 resetBtn.addEventListener("click", async () => {
   fetchPlants(PLANTS_KEY);
   plantsDesplaying();
-  plantsNumber.textContent = `${plants.length} type of plant in stock`;
+  dashbordHandler();
 });
 
 addPlant.addEventListener("click", async (e) => {
@@ -331,7 +334,6 @@ function categoryOptions() {
   option.textContent = "All";
   option.value = "All";
   categorySelect.append(option);
-  // categorySelect.replaceChildren();
   let categoryArray = [];
   plants.forEach((plant) => {
     if (!categoryArray.includes(plant.category)) {
